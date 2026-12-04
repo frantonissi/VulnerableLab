@@ -96,8 +96,8 @@ def processar_login():
 
 @app.get("/painel")
 def existe_id():
-    id_usuario = session.get("usuario_id")
-    if(id_usuario is not None):
+    id_identificacao = session.get("usuario_id")
+    if(id_identificacao is not None):
         return " existe sessao autenticada", 200
     else:
         return "Nao existe sessao autenticada ", 401
@@ -111,7 +111,30 @@ def limpar_sessao():
     session.clear()
     return "Voce fez logout! ", 200
 
+"""
 @app.get("/perfil/<int:id_usuario>")
 def perfis(id_usuario):
-    return "Bem vindo usuario : {id_usuario}"
+    if(session.get("usuario_id") == id_usuario):
+        return f"Bem vindo usuario : {id_usuario}", 200
+    else:
+        return "Voce tem autenticacao, mas nao tem autorizacao", 403
+"""
+
+
+@app.get("/perfil/<int:id_usuario>")    
+def perfis(id_usuario):
+    if(session.get("usuario_id") is None):
+        return "Voce nao tem autenticacao", 401
+    conexao = sqlite3.connect("database/vulnerablelab.db")
+    cursor = conexao.cursor()
+    cursor.execute("SELECT id, usuario FROM usuarios WHERE id = ?", (id_usuario,))
+    resultado = cursor.fetchone()
+    cursor.close()
+    conexao.close()
+    if(resultado is None):
+        return "Erro", 404
+    if(resultado[0] == id_usuario):
+        return f"Bem vindo {resultado[1]}", 200
+
+
     
