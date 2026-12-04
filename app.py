@@ -1,8 +1,18 @@
 from flask import Flask, render_template, request #importa a classe Flask que vai ser usada para implementar o servidor web
+import sqlite3
+from flask import session;
+import os
+
+
+
+
+
 
 app = Flask(__name__)  #- Flask(__name__) cria a aplicação usando o nome do módulo Python atual como referência.
                        #Cria a instância da aplicação. O __name__ informa ao Flask o nome do módulo Python atual, 
                        #ajudando o framework a localizar recursos da aplicação.
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
+
 
 @app.get("/") #É um decorador que associa a rota / a uma função que responde a requisições HTTP do tipo GET. (basicamente, se procurar apenas o diretorio /, ele retorna a funcao inicio)
 def inicio(): #Função do python que vai ser executada quando alguem acessar essa rota
@@ -16,14 +26,92 @@ def sobre():
     #ser usado principalmente com POST, GET serve para consultar recursos, nao crialos
 
 
-@app.get("/formulario") #adiciona o diretorio com o decorador
-def mostrar_formulario():
-    return render_template("formulario.html") #o render_template serve para fazer o flask procurar dentro da pasta template os arquivos .html
+#@app.get("/formulario") #adiciona o diretorio com o decorador
+#def mostrar_formulario():
+#    return render_template("formulario.html") #o render_template serve para fazer o flask procurar dentro da pasta template os arquivos .html
+
+
     
-@app.post("/formulario")
-def receber_informacao():
-    nome = request.form.get("nome")
-    return render_template("resultado.html", nome = nome) #O primeiro nome define o nome pelo qual o HTML conhecerá a variável. o segundo nome representa a variável Python que contém o valor recebido.
+#@app.post("/formulario")
+#def receber_informacao():
+#    nome = request.form.get("nome")
+#    return render_template("resultado.html", nome = nome) #O primeiro nome define o nome pelo qual o HTML conhecerá a variável. o segundo nome representa a variável Python que contém o valor recebido.
 
-   
 
+@app.get("/usuarios")
+def mostrar_usuarios():
+    conexao = sqlite3.connect("database/vulnerablelab.db") #cria uma conexão com o banco de dados
+    cursor = conexao.cursor() #objeto que usamos para executar comandos SQL e recuperar seus resultados, ele meio que vai indo 1 por 1 nas linhas 
+
+    cursor.execute("SELECT id, usuario FROM usuarios ORDER BY id")
+    usuarios = cursor.fetchall()
+    cursor.close()
+    conexao.close() 
+    return render_template("usuarios.html", usuarios = usuarios) #passa o nome da variavel lá do html, como ta com for varrendo a variavel usuarios, passa usuarios
+    
+
+@app.get("/cadastro")
+def mostrar_cadastro():
+    return render_template("cadastro.html")
+
+@app.post("/cadastro")
+def processar_cadastro():
+    
+    usuario = request.form.get("usuario") #pega a informação que foi enviada pelo metodo post
+    senha = request.form.get("senha")
+    conexao = sqlite3.connect('database/vulnerablelab.db')
+    cursor = conexao.cursor()
+    cursor.execute("insert into usuarios(usuario, senha) values(?, ?)", (usuario, senha))
+    conexao.commit()
+    cursor.close()
+    conexao.close()
+    
+
+    return "Usuário cadastrado com sucesso!", 201
+
+
+@app.get("/login")
+def mostrar_login():
+    return render_template("login.html")
+
+
+@app.post("/login")
+def processar_login():
+    session.clear()
+    usuario = request.form.get("usuario")
+    senha = request.form.get("senha")    
+    conexao = sqlite3.connect("database/vulnerablelab.db")
+    cursor = conexao.cursor()
+    cursor.execute(f"select * from usuarios where usuario = '{usuario}' and senha = '{senha}'")
+    resultado = cursor.fetchone()
+    cursor.close()
+    conexao.close()
+    if (resultado is not  None):
+        session["usuario_id"] = resultado[0]
+        return "Login valido", 200
+
+    else:
+        return "Login invalido", 401
+    
+
+@app.get("/painel")
+def existe_id():
+    id_usuario = session.get("usuario_id")
+    if(id_usuario is not None):
+        return " existe sessao autenticada", 200
+    else:
+        return "Nao existe sessao autenticada ", 401
+
+@app.get("/logout")
+def mostrar_logout():
+    return render_template("logout.html")
+
+@app.post("/logout")
+def limpar_sessao():
+    session.clear()
+    return "Voce fez logout! ", 200
+
+@app.get("/perfil/<int:id_usuario>")
+def perfis(id_usuario):
+    return "Bem vindo usuario : {id_usuario}"
+    

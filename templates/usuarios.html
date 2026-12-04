@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuários - VulnerableLab</title>
+</head>
+<body>
+    <h1>Usuários cadastrados</h1>
+
+    <ul>
+        {% for usuario in usuarios %}
+            <li>
+                ID: {{ usuario[0] }}
+                - Nome: {{ usuario[1] }}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
