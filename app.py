@@ -2,6 +2,7 @@ from flask import Flask, render_template, request #importa a classe Flask que va
 import sqlite3
 from flask import session;
 import os
+from flask import redirect
 
 
 
@@ -88,6 +89,12 @@ def processar_login():
     conexao.close()
     if (resultado is not  None):
         session["usuario_id"] = resultado[0]
+        #
+        # session:
+        #   usuario_id = 1 // Funciona como um dicionario, aí a "palavra" usuario_id esta recebendo o "signficado" 1
+        #
+        #
+        #
         return "Login valido", 200
 
     else:
@@ -98,7 +105,7 @@ def processar_login():
 def existe_id():
     id_identificacao = session.get("usuario_id")
     if(id_identificacao is not None):
-        return " existe sessao autenticada", 200
+        return f" existe sessao autenticada {id_identificacao}", 200
     else:
         return "Nao existe sessao autenticada ", 401
 
@@ -127,14 +134,49 @@ def perfis(id_usuario):
         return "Voce nao tem autenticacao", 401
     conexao = sqlite3.connect("database/vulnerablelab.db")
     cursor = conexao.cursor()
-    cursor.execute("SELECT id, usuario FROM usuarios WHERE id = ?", (id_usuario,))
+    cursor.execute("SELECT id, usuario, papel, nota_privada FROM usuarios WHERE id = ?", (id_usuario,))
     resultado = cursor.fetchone()
     cursor.close()
     conexao.close()
     if(resultado is None):
         return "Erro", 404
-    if(resultado[0] == id_usuario):
-        return f"Bem vindo {resultado[1]}", 200
+    return render_template ("perfil.html", perfil = resultado)
 
 
-    
+
+@app.get("/busca")
+def busca():
+    termo = request.args.get("q")
+    return render_template("busca.html", termo = termo)
+
+
+
+@app.get("/comentarios")
+def pagina_comentarios():
+    conexao = sqlite3.connect("database/vulnerablelab.db")
+    cursor = conexao.cursor()
+    cursor.execute("SELECT id, autor, conteudo FROM comentarios ORDER BY id")
+    comentario = cursor.fetchall()
+    cursor.close()
+    conexao.close()
+    return render_template("comentarios.html", comentarios = comentario)
+
+@app.post("/comentarios")
+def adicionar_comentarios():
+    if(session.get("usuario_id") is None):
+        return "Precisa estar autenticado antes de comentar", 401
+    comentario = request.form.get("conteudo")
+    autor = request.form.get("autor")
+    if(comentario == "" or comentario is None):
+        return "Comentario precisa ter conteudo", 400
+    if(autor is None or autor == ""):
+        return "Defina o nome do autor", 400
+    conexao = sqlite3.connect("database/vulnerablelab.db")
+    cursor = conexao.cursor()
+    cursor.execute("insert into comentarios(usuario_id, autor, conteudo) values (?,?,?)", (session.get("usuario_id"), autor, comentario))
+    conexao.commit()
+    cursor.close()
+    conexao.close()
+    return redirect("/comentarios", 302)
+
+

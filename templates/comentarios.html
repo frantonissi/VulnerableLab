@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Comentários - VulnerableLab</title>
+</head>
+<body>
+    <h1>Mural de Comentários</h1>
+
+    <form action="/comentarios" method="POST">
+        <div>
+            <label for="autor">Autor:</label>
+            <input type="text" id="autor" name="autor">
+        </div>
+        <div>
+            <label for="conteudo">Comentário:</label>
+            <textarea id="conteudo" name="conteudo" rows="4" cols="40"></textarea>
+        </div>
+        <button type="submit">Publicar</button>
+    </form>
+
+    <hr>
+
+    <h2>Publicações</h2>
+    <ul>
+        {% for comentario in comentarios %}
+            <li>
+                <strong>{{ comentario[1] }}:</strong>
+                <!-- Vulnerabilidade intencional: apenas o conteúdo está sem auto-escaping -->
+                <p>{{ comentario[2] | safe }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

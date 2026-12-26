@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil - VulnerableLab</title>
+</head>
+<body>
+    <h1>Perfil do Usuário</h1>
+
+    <p><strong>ID:</strong> {{ perfil[0] }}</p>
+    <p><strong>Usuário:</strong> {{ perfil[1] }}</p>
+    <p><strong>Papel:</strong> {{ perfil[2] }}</p>
+
+    <h2>Anotação Privada</h2>
+    {% if perfil[3] %}
+        <p>{{ perfil[3] }}</p>
+    {% else %}
+        <p>Nenhuma anotação privada cadastrada.</p>
+    {% endif %}
+</body>
+</html>

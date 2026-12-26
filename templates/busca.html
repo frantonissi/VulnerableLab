@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Busca - VulnerableLab</title>
+</head>
+<body>
+    <h1>Pesquisar</h1>
+
+    <form action="/busca" method="GET">
+        <label for="q">Termo de busca:</label>
+        <input type="text" id="q" name="q">
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if termo %}
+        <p>Você pesquisou: {{ termo|safe }}</p>
+    {% endif %}
+</body>
+</html>
