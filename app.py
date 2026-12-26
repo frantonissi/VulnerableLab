@@ -4,7 +4,8 @@ from flask import session;
 import os
 from flask import redirect
 
-
+from dotenv import load_dotenv
+load_dotenv()
 
 
 
@@ -12,7 +13,8 @@ from flask import redirect
 app = Flask(__name__)  #- Flask(__name__) cria a aplicação usando o nome do módulo Python atual como referência.
                        #Cria a instância da aplicação. O __name__ informa ao Flask o nome do módulo Python atual, 
                        #ajudando o framework a localizar recursos da aplicação.
-app.secret_key = os.environ["FLASK_SECRET_KEY"]
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+FLAG_ADMIN = os.getenv("FLAG_ADMIN")
 
 
 @app.get("/") #É um decorador que associa a rota / a uma função que responde a requisições HTTP do tipo GET. (basicamente, se procurar apenas o diretorio /, ele retorna a funcao inicio)
@@ -91,10 +93,11 @@ def processar_login():
         session["usuario_id"] = resultado[0]
         #
         # session:
-        #   usuario_id = 1 // Funciona como um dicionario, aí a "palavra" usuario_id esta recebendo o "signficado" 1
+        #   usuario_id = "papel definido no bd" // Funciona como um dicionario, aí a "palavra" usuario_id esta recebendo o "signficado" 1
         #
         #
         #
+        session["papel_usuario"] = resultado[2]
         return "Login valido", 200
 
     else:
@@ -179,4 +182,67 @@ def adicionar_comentarios():
     conexao.close()
     return redirect("/comentarios", 302)
 
+
+@app.get("/admin")
+def perfil_admin():
+    if(session.get("usuario_id") is None):
+        return "Usuario nao autenticado", 401
+    conexao = sqlite3.connect("database/vulnerablelab.db")
+    cursor = conexao.cursor()
+    cursor.execute("select count(*) from comentarios")
+    numero_comentarios = cursor.fetchone()
+    cursor.execute("select id, usuario, papel from usuarios order by id")
+    usuarios = cursor.fetchall()
+    cursor.close()
+    conexao.close()
+    return render_template("admin.html", total_comentarios = numero_comentarios[0], flag = FLAG_ADMIN, usuarios = usuarios)
+
+"""
+
+@app.get("/adminCorrigidoSessao")
+def admin():
+    if(session.get("usuario_id") is None or session.get("papel_usuario") is None):
+        return "Usuario nao autenticado ", 401
+    if(session.get("papel_usuario") != "admin"):
+        return "Usuario sem autorizacao", 403
+    conexao = sqlite3.connect("database/vulnerablelab.db")
+    cursor = conexao.cursor()
+    cursor.execute("select count(*) from comentarios")
+    numero_comentarios = cursor.fetchone()
+    cursor.execute("select id, usuario, papel from usuarios order by id")
+    usuarios = cursor.fetchall()
+    cursor.close()
+    conexao.close()
+
+    return render_template("admin.html", total_comentarios = numero_comentarios[0], flag = FLAG_ADMIN, usuarios = usuarios)
+    
+
+
+
+@app.get("/adminCorrigidoBD")
+def admin1():
+    if(session.get("usuario_id") is None):
+        return "Usuario nao autenticado ", 401
+    try:
+        id_usuario = session.get("usuario_id")
+        conexao = sqlite3.connect("database/vulnerablelab.db")
+        cursor = conexao.cursor()
+        cursor.execute("select papel from usuarios where id = ?", (id_usuario,))
+        papel = cursor.fetchone()
+    
+        if(papel is None or papel[0] != "admin"):
+            return "Voce nao tem autorizacao para acessar esse painel", 403
+    
+        cursor.execute("select count(*) from comentarios")
+        numero_comentarios = cursor.fetchone()
+        cursor.execute("select id, usuario, papel from usuarios order by id")
+        usuarios = cursor.fetchall()
+
+        return render_template("admin.html", total_comentarios = numero_comentarios[0], flag = FLAG_ADMIN, usuarios = usuarios)
+    
+    finally: #O finally serve para obrigar a executar o que ta dentro dele, caso a funcao termine 
+            cursor.close()
+            conexao.close()
+        
+"""
 

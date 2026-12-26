@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Administrativo - VulnerableLab</title>
+</head>
+<body>
+    <h1>Painel Administrativo (Área Restrita)</h1>
+
+    <p><strong>Segredo Administrativo:</strong> {{ flag }}</p>
+    <p><strong>Total de comentários registrados:</strong> {{ total_comentarios }}</p>
+
+    <h2>Usuários e Papéis</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuário</th>
+                <th>Papel</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+                <tr>
+                    <td>{{ u[0] }}</td>
+                    <td>{{ u[1] }}</td>
+                    <td>{{ u[2] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
