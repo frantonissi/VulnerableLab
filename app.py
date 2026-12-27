@@ -246,3 +246,22 @@ def admin1():
         
 """
 
+
+@app.get("/buscar-usuarios")
+def buscar_usuarios():
+    termo = request.args.get("q")
+    if(termo is None or termo == ""):
+        return render_template("buscar_usuarios.html", termo = termo, resultados = [])
+    conexao = sqlite3.connect("database/vulnerablelab.db")
+    cursor = conexao.cursor()
+    try:
+        
+        cursor.execute(f"select id, usuario from usuarios where usuario like '%{termo}%'")
+        resultados = cursor.fetchall()
+        return render_template("buscar_usuarios.html", termo = termo, resultados = resultados)
+    finally:
+        cursor.close()
+        conexao.close()
+
+
+#anotacao: colcocar autorizacao no /admin para o idor funcionar só no perfil/1

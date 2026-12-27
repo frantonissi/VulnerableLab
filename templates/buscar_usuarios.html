@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Usuários - VulnerableLab</title>
+</head>
+<body>
+    <h1>Diretório de Usuários</h1>
+
+    <form action="/buscar-usuarios" method="GET">
+        <label for="q">Buscar por nome de usuário:</label>
+        <input type="text" id="q" name="q" value="{{ termo or '' }}">
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    {% if termo %}
+        <h2>Resultados para: {{ termo }}</h2>
+
+        {% if resultados %}
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuário</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in resultados %}
+                        <tr>
+                            <td>{{ item[0] }}</td>
+                            <td>{{ item[1] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Nenhum usuário encontrado.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
