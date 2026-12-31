@@ -8,9 +8,9 @@ Laboratório educacional de segurança ofensiva em aplicações web, desenvolvid
 
 O VulnerableLab é um projeto de estudo prático em cibersegurança, com foco em pentest de aplicações web e desenvolvimento seguro.
 
-A proposta é desenvolver uma aplicação web com vulnerabilidades intencionais, analisar seus impactos e implementar versões corrigidas para compreender tanto a exploração quanto as técnicas de mitigação.
+A proposta é desenvolver uma aplicação web com vulnerabilidades intencionais, analisar seus impactos e aonde se encontram no código, explicar o conceito de cada uma e por fim mostrar como mitiga-las em uma aplicação real.
 
-**Status:** Em desenvolvimento — fase inicial de planejamento.
+**Status:** Primeira versão finalizada - VulnerableLab 1.0.
 
 ## Tecnologias previstas
 
@@ -20,16 +20,19 @@ A proposta é desenvolver uma aplicação web com vulnerabilidades intencionais,
 - **SQLite** — banco de dados
 - **Pytest** — testes automatizados
 - **Docker** — isolamento do ambiente (etapa futura)
+- **Jinja 2** — motor de templates para python
+- **Python-dotenv** — Acesso ao conteúdo dos arquivos .env para usa-los no código python
 
 ## Funcionalidades planejadas
 
-- [ ] Sistema de cadastro e autenticação
-- [ ] Integração com banco de dados
-- [ ] Laboratório de SQL Injection
-- [ ] Laboratório de Cross-Site Scripting (XSS)
-- [ ] Laboratório de IDOR e controle de acesso
-- [ ] Testes automatizados
-- [ ] Relatórios técnicos das vulnerabilidades
+- [x] Sistema de cadastro e autenticação
+- [x] Integração com banco de dados
+- [x] Laboratório de SQL Injection
+- [x] Laboratório de Cross-Site Scripting (XSS)
+- [x] Laboratório de IDOR e controle de acesso
+- [x] Testes automatizados
+- [x] Sistema de validação das 3 flags presentes no laboratório
+- [x] Relatórios técnicos das vulnerabilidades
 
 ## Documentação
 
@@ -39,7 +42,7 @@ O projeto utilizará referências da OWASP para orientar os estudos de seguranç
 
 ## Execução
 
-As instruções de instalação e execução serão disponibilizadas após a implementação da primeira versão funcional.
+Dentro da pasta do projeto executar: 
 
 ## Aviso de segurança
 
