@@ -1,21 +1,41 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Login - VulnerableLab</title>
-</head>
-<body>
-    <h1>Login - VulnerableLab</h1>
+{% block title %}Login - VulnerableLab{% endblock %}
 
-    <form action="/login" method="POST">
-        <label for="usuario">Usuário:</label>
-        <input type="text" id="usuario" name="usuario">
+{% block content %}
+<div class="auth-wrapper">
+    <div class="page-header" style="text-align: center;">
+        <span class="page-kicker">// AUTENTICAÇÃO</span>
+        <h1 class="page-title">Entrar no VulnerableLab</h1>
+        <p class="page-subtitle">Informe suas credenciais para iniciar uma sessão na plataforma.</p>
+    </div>
 
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha">
+    <div class="card card-accent">
+        {% if erro %}
+            <div class="alert alert-error">
+                <strong>Acesso negado (401):</strong> {{ erro }}
+            </div>
+        {% endif %}
 
-        <button type="submit">Entrar</button>
-    </form>
-</body>
-</html>
+        <form action="/login" method="POST" class="form-stack">
+            <div class="form-group">
+                <label for="usuario" class="form-label">Usuário</label>
+                <input type="text" id="usuario" name="usuario" class="form-input" placeholder="Seu nome de usuário" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="senha" class="form-label">Senha</label>
+                <input type="password" id="senha" name="senha" class="form-input" placeholder="Sua senha" autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <p class="form-hint" style="text-align: center;">
+            Ainda não tem conta? <a href="/cadastro">Cadastre-se agora</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

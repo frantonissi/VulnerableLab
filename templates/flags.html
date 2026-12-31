@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Validar Flags (CTF) - VulnerableLab{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <span class="page-kicker">// CAPTURE THE FLAG</span>
+    <h1 class="page-title">Validação de Flags &amp; Placar</h1>
+    <p class="page-subtitle">
+        Submeta as flags descobertas no laboratório. Toda a conferência é realizada no servidor
+        e seu progresso fica salvo na sessão atual.
+    </p>
+</div>
+
+<div class="card card-accent" style="margin-bottom: 24px;">
+    <div class="progress-header">
+        <div>
+            <span class="mono" style="font-size: 0.85rem; color: var(--text-secondary);">PROGRESSO GERAL</span>
+            <h2 class="card-title" style="margin-top: 2px; margin-bottom: 0;">
+                {{ total_capturadas }} de 3 Flags Capturadas
+            </h2>
+        </div>
+        {% if total_capturadas == 3 %}
+            <span class="badge badge-success">Laboratório Completo</span>
+        {% else %}
+            <span class="badge badge-pending">{{ 3 - total_capturadas }} pendente(s)</span>
+        {% endif %}
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width: {{ (total_capturadas * 100) // 3 }}%;"></div>
+    </div>
+
+    {% if total_capturadas == 3 %}
+        <div class="alert alert-success">
+            <strong>Missão concluída!</strong> Você capturou e validou todas as 3 flags do VulnerableLab.
+        </div>
+    {% endif %}
+
+    {% if feedback %}
+        <div class="alert alert-{{ feedback.tipo }}">
+            {{ feedback.mensagem }}
+        </div>
+    {% endif %}
+
+    <form action="/flags" method="POST" class="form-stack">
+        <div class="form-group">
+            <label for="flag" class="form-label">Enviar Flag para validação</label>
+            <div class="form-inline">
+                <input type="text" id="flag" name="flag" class="form-input" placeholder="FLAG{...}" autocomplete="off">
+                <button type="submit" class="btn btn-primary">Validar Flag</button>
+            </div>
+            <span class="form-hint">Cole exatamente no formato encontrado durante a exploração (ex.: FLAG{...}).</span>
+        </div>
+    </form>
+</div>
+
+<div class="grid-3">
+    {% for desafio in desafios %}
+        <div class="flag-card {% if desafio.capturada %}captured{% endif %}">
+            <div class="flag-card-top">
+                <span class="flag-index">{{ desafio.codigo }}</span>
+                {% if desafio.capturada %}
+                    <span class="badge badge-success">Capturada</span>
+                {% else %}
+                    <span class="badge badge-pending">Pendente</span>
+                {% endif %}
+            </div>
+            <div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 6px;">{{ desafio.titulo }}</h3>
+                <p class="card-muted">{{ desafio.descricao }}</p>
+            </div>
+            {% if desafio.rota %}
+                <div style="margin-top: auto; padding-top: 8px;">
+                    <a href="{{ desafio.rota }}" class="feature-link">Explorar área relacionada &rarr;</a>
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

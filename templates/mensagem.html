@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} - VulnerableLab{% endblock %}
+
+{% block content %}
+<div class="status-wrapper">
+    <div class="card {% if tipo == 'sucesso' %}card-accent{% endif %}">
+        {% if codigo %}
+            <div class="http-code {% if tipo == 'sucesso' %}ok{% elif tipo == 'aviso' %}warn{% else %}err{% endif %}">
+                {{ codigo }}
+            </div>
+        {% endif %}
+
+        {% if badge %}
+            <span class="badge {% if tipo == 'sucesso' %}badge-success{% elif tipo == 'aviso' %}badge-admin{% else %}badge-error{% endif %}" style="margin-bottom: 14px;">
+                {{ badge }}
+            </span>
+        {% endif %}
+
+        <h1 class="page-title" style="font-size: 1.55rem; margin-bottom: 10px;">{{ titulo }}</h1>
+        <p class="card-muted" style="margin-bottom: 22px;">{{ mensagem }}</p>
+
+        <div class="actions-row">
+            {% if acoes %}
+                {% for acao in acoes %}
+                    <a href="{{ acao.url }}" class="btn {% if acao.primario %}btn-primary{% else %}btn-secondary{% endif %}">
+                        {{ acao.texto }}
+                    </a>
+                {% endfor %}
+            {% else %}
+                <a href="/" class="btn btn-primary">Voltar ao Início</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

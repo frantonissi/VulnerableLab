@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}VulnerableLab{% endblock %}
+
+{% block content %}
+{% if not session.get("usuario_id") %}
+    <div class="auth-wrapper">
+        <div class="page-header" style="text-align: center;">
+            <span class="page-kicker">// BEM-VINDO AO LABORATÓRIO</span>
+            <h1 class="page-title">Vulnerable<span style="color: var(--accent-neon);">Lab</span></h1>
+            <p class="page-subtitle">
+                Crie sua conta para entrar na plataforma e começar a explorar o laboratório.
+            </p>
+        </div>
+
+        <div class="card card-accent">
+            <h2 class="card-title" style="margin-bottom: 16px;">Criar conta</h2>
+            <form action="/cadastro" method="POST" class="form-stack">
+                <div class="form-group">
+                    <label for="usuario" class="form-label">Usuário</label>
+                    <input type="text" id="usuario" name="usuario" class="form-input" placeholder="Escolha um nome de usuário" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="senha" class="form-label">Senha</label>
+                    <input type="password" id="senha" name="senha" class="form-input" placeholder="Digite sua senha" autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <p class="form-hint" style="text-align: center;">
+                Já possui uma conta? <a href="/login">Ir para o Login</a>
+            </p>
+        </div>
+    </div>
+{% else %}
+    <section class="hero-grid">
+        <div class="hero-main">
+            <span class="hero-badge">
+                <span class="status-dot"></span>
+                SESSÃO ATIVA &middot; VULNERABLELAB
+            </span>
+            <h1 class="hero-title">Bem-vindo ao <span>VulnerableLab</span></h1>
+            <p class="hero-desc">
+                Conectado como <strong>{{ session.get("usuario_nome") or ("Usuário #" ~ session.get("usuario_id")) }}</strong>
+                (ID #{{ session.get("usuario_id") }} &middot; Papel: {{ session.get("papel_usuario") or "comum" }}).
+                Explore os recursos da plataforma e valide as flags encontradas no placar CTF.
+            </p>
+
+            <div class="actions-row">
+                <a href="/perfil/{{ session.get('usuario_id') }}" class="btn btn-primary">
+                    Acessar Meu Perfil (/perfil/{{ session.get("usuario_id") }})
+                </a>
+                <a href="/flags" class="btn btn-secondary">Validar Flags</a>
+                <a href="/logout" class="btn btn-secondary">Sair</a>
+            </div>
+        </div>
+
+        <div>
+            <div class="card card-accent" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="feature-tag">PLACAR CTF</span>
+                    <h2 class="card-title">Progresso do Laboratório</h2>
+                    <p class="card-muted" style="margin-bottom: 18px;">
+                        Encontre as 3 flags escondidas na aplicação e valide cada uma na área CTF para registrar seu avanço.
+                    </p>
+                    {% set total_flags = session.get("flags_capturadas", []) | length %}
+                    <div class="progress-header">
+                        <span class="mono" style="font-size: 0.85rem;">Flags capturadas</span>
+                        <span class="mono" style="color: var(--accent-neon); font-weight: 700;">{{ total_flags }} / 3</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: {{ (total_flags * 100) // 3 }}%;"></div>
+                    </div>
+                </div>
+                <div class="actions-row">
+                    <a href="/flags" class="btn btn-primary btn-block">Abrir Validador de Flags</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="page-header" style="margin-bottom: 18px;">
+            <span class="page-kicker">// MÓDULOS DA PLATAFORMA</span>
+            <h2 style="font-size: 1.35rem;">Áreas disponíveis no VulnerableLab</h2>
+        </div>
+
+        <div class="grid-3">
+            <a href="/buscar_usuarios" class="feature-card">
+                <div>
+                    <span class="feature-tag">DIRETÓRIO</span>
+                    <h3>Buscar Usuários</h3>
+                    <p>Consulte contas registradas no sistema utilizando o mecanismo de busca por nome.</p>
+                </div>
+                <span class="feature-link">Acessar diretório &rarr;</span>
+            </a>
+
+            <a href="/busca" class="feature-card">
+                <div>
+                    <span class="feature-tag">PESQUISA</span>
+                    <h3>Busca Geral</h3>
+                    <p>Pesquise termos na plataforma e visualize imediatamente o resultado retornado.</p>
+                </div>
+                <span class="feature-link">Abrir busca &rarr;</span>
+            </a>
+
+            <a href="/comentarios" class="feature-card">
+                <div>
+                    <span class="feature-tag">COMUNIDADE</span>
+                    <h3>Mural de Comentários</h3>
+                    <p>Leia mensagens da comunidade e publique seus próprios comentários.</p>
+                </div>
+                <span class="feature-link">Ver comentários &rarr;</span>
+            </a>
+
+            <a href="/flags" class="feature-card">
+                <div>
+                    <span class="feature-tag">DESAFIO CTF</span>
+                    <h3>Validar Flags</h3>
+                    <p>Submeta as flags descobertas durante os testes e acompanhe seu placar em tempo real.</p>
+                </div>
+                <span class="feature-link">Ir para o placar &rarr;</span>
+            </a>
+
+            <a href="/sobre" class="feature-card">
+                <div>
+                    <span class="feature-tag">DOCUMENTAÇÃO</span>
+                    <h3>Sobre o Projeto</h3>
+                    <p>Conheça o propósito educacional do VulnerableLab e sua proposta de estudos OWASP.</p>
+                </div>
+                <span class="feature-link">Ler mais &rarr;</span>
+            </a>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

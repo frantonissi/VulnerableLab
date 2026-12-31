@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VulnerableLab{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% set flags_count = session.get('flags_capturadas', []) | length %}
+    {% set path = request.path %}
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="/" class="brand">
+                <span>Vulnerable<span class="brand-accent">Lab</span></span>
+            </a>
+
+            <nav aria-label="Navegação principal">
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link {% if path == '/' %}active{% endif %}">Início</a></li>
+                    <li><a href="/busca" class="nav-link {% if path == '/busca' %}active{% endif %}">Busca</a></li>
+                    <li><a href="/buscar_usuarios" class="nav-link {% if path == '/buscar_usuarios' %}active{% endif %}">Buscar Usuários</a></li>
+                    <li><a href="/comentarios" class="nav-link {% if path == '/comentarios' %}active{% endif %}">Comentários</a></li>
+                    <li>
+                        <a href="/flags" class="nav-link {% if path == '/flags' %}active{% endif %}">
+                            Validar Flags
+                            <span class="nav-pill">{{ flags_count }}/3</span>
+                        </a>
+                    </li>
+                    <li><a href="/sobre" class="nav-link {% if path == '/sobre' %}active{% endif %}">Sobre</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-auth">
+                {% if session.get("usuario_id") %}
+                    <a href="/perfil/{{ session.get('usuario_id') }}" class="user-chip" title="Acessar meu perfil">
+                        <span class="status-dot"></span>
+                        <span>{{ session.get("usuario_nome") or ("ID #" ~ session.get("usuario_id")) }}</span>
+                    </a>
+                    <a href="/logout" class="btn btn-secondary btn-sm">Logout</a>
+                {% else %}
+                    <a href="/login" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="/cadastro" class="btn btn-primary btn-sm">Cadastro</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-author">
+                <span class="mono">VulnerableLab</span> &middot; Desenvolvido por <strong>Francisco Tóro Tonissi</strong>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/frantonissi" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/francisco-tonissi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

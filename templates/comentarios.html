@@ -1,35 +1,60 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Comentários - VulnerableLab</title>
-</head>
-<body>
-    <h1>Mural de Comentários</h1>
+{% extends "base.html" %}
 
-    <form action="/comentarios" method="POST">
-        <div>
-            <label for="autor">Autor:</label>
-            <input type="text" id="autor" name="autor">
+{% block title %}Comentários - VulnerableLab{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <span class="page-kicker">// COMUNIDADE</span>
+    <h1 class="page-title">Mural de Comentários</h1>
+    <p class="page-subtitle">Compartilhe observações e mensagens com outros participantes do laboratório.</p>
+</div>
+
+<div class="grid-2" style="align-items: start;">
+    <div class="card card-accent">
+        <h2 class="card-title">Nova publicação</h2>
+
+        {% if not session.get("usuario_id") %}
+            <div class="alert alert-warning">
+                Você precisa estar autenticado para publicar comentários.
+                <a href="/login" style="text-decoration: underline;">Fazer login</a>
+            </div>
+        {% endif %}
+
+        <form action="/comentarios" method="POST" class="form-stack">
+            <div class="form-group">
+                <label for="autor" class="form-label">Autor</label>
+                <input type="text" id="autor" name="autor" class="form-input" placeholder="Seu nome ou apelido" value="{{ session.get('usuario_nome') or '' }}">
+            </div>
+            <div class="form-group">
+                <label for="conteudo" class="form-label">Comentário</label>
+                <textarea id="conteudo" name="conteudo" rows="4" class="form-textarea" placeholder="Escreva sua mensagem..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Publicar</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="progress-header">
+            <h2 class="card-title" style="margin-bottom: 0;">Publicações</h2>
+            <span class="badge badge-pending">{{ comentarios | length }} registro(s)</span>
         </div>
-        <div>
-            <label for="conteudo">Comentário:</label>
-            <textarea id="conteudo" name="conteudo" rows="4" cols="40"></textarea>
-        </div>
-        <button type="submit">Publicar</button>
-    </form>
 
-    <hr>
-
-    <h2>Publicações</h2>
-    <ul>
-        {% for comentario in comentarios %}
-            <li>
-                <strong>{{ comentario[1] }}:</strong>
-                <!-- Vulnerabilidade intencional: apenas o conteúdo está sem auto-escaping -->
-                <p>{{ comentario[2] | safe }}</p>
-            </li>
-        {% endfor %}
-    </ul>
-</body>
-</html>
+        {% if comentarios %}
+            <ul class="comment-list" style="margin-top: 14px;">
+                {% for comentario in comentarios %}
+                    <li class="comment-item">
+                        <div class="comment-header">
+                            <strong class="comment-author">{{ comentario[1] }}</strong>
+                            <span class="comment-id">#{{ comentario[0] }}</span>
+                        </div>
+                        <!-- Vulnerabilidade intencional: apenas o conteúdo está sem auto-escaping -->
+                        <div class="comment-body">{{ comentario[2] | safe }}</div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="card-muted" style="margin-top: 12px;">Nenhum comentário publicado ainda. Seja o primeiro!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

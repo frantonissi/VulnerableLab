@@ -1,21 +1,41 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastro - VulnerableLab</title>
-</head>
-<body>
-    <h1>Cadastrar usuário</h1>
+{% block title %}Cadastro - VulnerableLab{% endblock %}
 
-    <form action="/cadastro" method="POST">
-        <label for="usuario">Usuário:</label>
-        <input type="text" id="usuario" name="usuario">
+{% block content %}
+<div class="auth-wrapper">
+    <div class="page-header" style="text-align: center;">
+        <span class="page-kicker">// NOVA CONTA</span>
+        <h1 class="page-title">Cadastrar usuário</h1>
+        <p class="page-subtitle">Crie sua conta no VulnerableLab para acessar seu perfil e interagir com a plataforma.</p>
+    </div>
 
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha">
+    <div class="card card-accent">
+        {% if erro %}
+            <div class="alert alert-error">
+                <strong>Erro no cadastro:</strong> {{ erro }}
+            </div>
+        {% endif %}
 
-        <button type="submit">Cadastrar</button>
-    </form>
-</body>
-</html>
+        <form action="/cadastro" method="POST" class="form-stack">
+            <div class="form-group">
+                <label for="usuario" class="form-label">Usuário</label>
+                <input type="text" id="usuario" name="usuario" class="form-input" placeholder="Escolha um nome de usuário" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="senha" class="form-label">Senha</label>
+                <input type="password" id="senha" name="senha" class="form-input" placeholder="Digite sua senha" autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <p class="form-hint" style="text-align: center;">
+            Já possui uma conta? <a href="/login">Entrar no sistema</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

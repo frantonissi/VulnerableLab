@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastro Concluído - VulnerableLab{% endblock %}
+
+{% block content %}
+<div class="status-wrapper">
+    <div class="card card-accent">
+        <div class="http-code ok">201</div>
+        <span class="badge badge-success" style="margin-bottom: 14px;">Conta criada com sucesso</span>
+        <h1 class="page-title" style="font-size: 1.55rem; margin-bottom: 10px;">
+            Usuário cadastrado com sucesso!
+        </h1>
+        <p class="card-muted" style="margin-bottom: 20px;">
+            {% if usuario %}
+                A conta <strong>{{ usuario }}</strong> foi registrada no sistema. Faça login para acessar seu perfil.
+            {% else %}
+                Sua conta foi registrada no sistema. Faça login para acessar seu perfil.
+            {% endif %}
+        </p>
+
+        {% if novo_id %}
+            <div class="alert alert-info">
+                ID da conta: <strong class="mono">#{{ novo_id }}</strong> &middot;
+                Perfil: <code class="mono">/perfil/{{ novo_id }}</code>
+            </div>
+        {% endif %}
+
+        <div class="actions-row">
+            <a href="/login" class="btn btn-primary">Fazer Login</a>
+            {% if novo_id %}
+                <a href="/perfil/{{ novo_id }}" class="btn btn-secondary">Acessar /perfil/{{ novo_id }}</a>
+            {% endif %}
+            <a href="/" class="btn btn-secondary">Voltar ao Início</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,33 +1,57 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Painel Administrativo - VulnerableLab</title>
-</head>
-<body>
-    <h1>Painel Administrativo (Área Restrita)</h1>
+{% extends "base.html" %}
 
-    <p><strong>Segredo Administrativo:</strong> {{ flag }}</p>
-    <p><strong>Total de comentários registrados:</strong> {{ total_comentarios }}</p>
+{% block title %}Painel Administrativo - VulnerableLab{% endblock %}
 
-    <h2>Usuários e Papéis</h2>
-    <table border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Usuário</th>
-                <th>Papel</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for u in usuarios %}
+{% block content %}
+<div class="page-header">
+    <span class="page-kicker">// ÁREA RESTRITA</span>
+    <h1 class="page-title">Painel Administrativo</h1>
+    <p class="page-subtitle">Visão privilegiada de métricas, contas registradas e segredo administrativo.</p>
+</div>
+
+<div class="card card-accent" style="margin-bottom: 20px;">
+    <div class="stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div class="stat-box">
+            <div class="stat-label">Total de comentários registrados</div>
+            <div class="stat-value" style="color: var(--accent-neon);">{{ total_comentarios }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Usuários cadastrados</div>
+            <div class="stat-value">{{ usuarios | length }}</div>
+        </div>
+    </div>
+
+    <h2 class="card-title">Segredo Administrativo</h2>
+    <div class="secret-box">{{ flag }}</div>
+</div>
+
+<div class="card">
+    <h2 class="card-title">Usuários e Papéis</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
                 <tr>
-                    <td>{{ u[0] }}</td>
-                    <td>{{ u[1] }}</td>
-                    <td>{{ u[2] }}</td>
+                    <th>ID</th>
+                    <th>Usuário</th>
+                    <th>Papel</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</body>
-</html>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                    <tr>
+                        <td>{{ u[0] }}</td>
+                        <td>{{ u[1] }}</td>
+                        <td>
+                            {% if u[2] == "admin" %}
+                                <span class="badge badge-admin">{{ u[2] }}</span>
+                            {% else %}
+                                <span class="badge badge-pending">{{ u[2] }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

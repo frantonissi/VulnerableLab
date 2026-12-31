@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre - VulnerableLab{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <span class="page-kicker">// PROJETO EDUCACIONAL</span>
+    <h1 class="page-title">Sobre o meu projeto</h1>
+    <p class="page-subtitle">Conheça a proposta e o propósito de estudo do VulnerableLab.</p>
+</div>
+
+<div class="card card-accent">
+    <p style="font-size: 1.02rem; margin-bottom: 18px;">
+        Esse é um projeto desenvolvido por <strong>Francisco Tóro Tonissi</strong> que tem o intuito de
+        mostrar no mundo real vulnerabilidades listadas pela <strong>OWASP</strong> e também como mitigá-las.
+        Fique à vontade para usá-lo para estudos o tanto que desejar.
+    </p>
+
+    <div class="alert alert-warning" style="margin-bottom: 0;">
+        <strong>Aviso de uso educacional:</strong> esta aplicação contém vulnerabilidades intencionais e deve ser
+        executada exclusivamente em ambiente local e controlado, nunca exposta em produção.
+    </div>
+</div>
+
+<div class="grid-3" style="margin-top: 20px;">
+    <div class="card">
+        <span class="feature-tag">STACK</span>
+        <h3 class="card-title">Python &amp; Flask</h3>
+        <p class="card-muted">Aplicação server-side rendered (SSR) construída com Flask, Jinja2 e SQLite 3.</p>
+    </div>
+    <div class="card">
+        <span class="feature-tag">PRÁTICA</span>
+        <h3 class="card-title">Cenários OWASP</h3>
+        <p class="card-muted">Ambiente focado na compreensão prática de exploração, impacto real e técnicas de defesa.</p>
+    </div>
+    <div class="card">
+        <span class="feature-tag">CTF</span>
+        <h3 class="card-title">3 Flags para Capturar</h3>
+        <p class="card-muted">Desafios integrados com validação no servidor para testar suas descobertas.</p>
+    </div>
+</div>
+{% endblock %}

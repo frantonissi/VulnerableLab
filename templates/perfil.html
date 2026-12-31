@@ -1,21 +1,49 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Perfil - VulnerableLab</title>
-</head>
-<body>
-    <h1>Perfil do Usuário</h1>
+{% extends "base.html" %}
 
-    <p><strong>ID:</strong> {{ perfil[0] }}</p>
-    <p><strong>Usuário:</strong> {{ perfil[1] }}</p>
-    <p><strong>Papel:</strong> {{ perfil[2] }}</p>
+{% block title %}Perfil #{{ perfil[0] }} - VulnerableLab{% endblock %}
 
-    <h2>Anotação Privada</h2>
+{% block content %}
+<div class="page-header">
+    <span class="page-kicker">// CONTA DE USUÁRIO</span>
+    <h1 class="page-title">Perfil do Usuário</h1>
+    <p class="page-subtitle">Detalhes da conta e anotações privadas associadas ao registro.</p>
+</div>
+
+<div class="card card-accent">
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-label">ID do Usuário</div>
+            <div class="stat-value" style="color: var(--accent-neon);">#{{ perfil[0] }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Usuário</div>
+            <div class="stat-value">{{ perfil[1] }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Papel</div>
+            <div class="stat-value">
+                {% if perfil[2] == "admin" %}
+                    <span class="badge badge-admin">{{ perfil[2] }}</span>
+                {% else %}
+                    <span class="badge badge-success">{{ perfil[2] }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <h2 class="card-title">Anotação Privada</h2>
     {% if perfil[3] %}
-        <p>{{ perfil[3] }}</p>
+        <div class="secret-box">{{ perfil[3] }}</div>
     {% else %}
-        <p>Nenhuma anotação privada cadastrada.</p>
+        <p class="card-muted">Nenhuma anotação privada cadastrada.</p>
     {% endif %}
-</body>
-</html>
+
+    <div class="divider"></div>
+
+    <div class="actions-row">
+        <a href="/flags" class="btn btn-primary">Validar Flags</a>
+        <a href="/comentarios" class="btn btn-secondary">Mural de Comentários</a>
+        <a href="/" class="btn btn-secondary">Início</a>
+    </div>
+</div>
+{% endblock %}

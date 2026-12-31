@@ -1,3 +1,20 @@
-<form action="/logout" method="POST">
-    <button type="submit">Sair</button>
-</form>
+{% extends "base.html" %}
+
+{% block title %}Logout - VulnerableLab{% endblock %}
+
+{% block content %}
+<div class="status-wrapper">
+    <div class="card">
+        <span class="page-kicker">// ENCERRAR SESSÃO</span>
+        <h1 class="page-title" style="font-size: 1.55rem; margin-bottom: 10px;">Deseja sair da sua conta?</h1>
+        <p class="card-muted" style="margin-bottom: 22px;">
+            Ao confirmar, sua sessão autenticada atual será encerrada. Você poderá entrar novamente quando quiser.
+        </p>
+
+        <form action="/logout" method="POST" class="actions-row">
+            <button type="submit" class="btn btn-danger">Sair da conta</button>
+            <a href="/" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
