@@ -221,7 +221,6 @@ __marimo__/
 
 
 database/*.db
-database/
 
 # Banco de dados SQLite
 database/*.db
