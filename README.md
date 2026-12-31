@@ -28,13 +28,12 @@ A proposta é desenvolver uma aplicação web com vulnerabilidades intencionais,
 - [ ] Laboratório de SQL Injection
 - [ ] Laboratório de Cross-Site Scripting (XSS)
 - [ ] Laboratório de IDOR e controle de acesso
-- [ ] Implementação de correções de segurança
 - [ ] Testes automatizados
 - [ ] Relatórios técnicos das vulnerabilidades
 
 ## Documentação
 
-Cada vulnerabilidade estudada será documentada com sua causa, impacto, demonstração em ambiente autorizado e respectiva correção.
+Cada vulnerabilidade estudada será documentada com sua causa, demonstração em ambiente autorizado e respectiva correção.
 
 O projeto utilizará referências da OWASP para orientar os estudos de segurança web.
 
