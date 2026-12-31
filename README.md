@@ -34,15 +34,78 @@ A proposta é desenvolver uma aplicação web com vulnerabilidades intencionais,
 - [x] Sistema de validação das 3 flags presentes no laboratório
 - [x] Relatórios técnicos das vulnerabilidades
 
-## Documentação
+## Gabarito e Mitigações
 
-Cada vulnerabilidade estudada será documentada com sua causa, demonstração em ambiente autorizado e respectiva correção.
+> **Aviso de spoiler:** recomenda-se consultar o documento apenas após encontrar as 3 flags ou caso fique travado.
 
-O projeto utilizará referências da OWASP para orientar os estudos de segurança web.
+[Acesse aqui o gabarito do VulnerableLab](./GABARITO/Respostas%20VulnerableLab.pdf)
 
 ## Execução
 
-Dentro da pasta do projeto executar: 
+### Pré-requisitos
+
+- **Python 3.10+**
+- **Git**
+
+### Passo a passo
+
+1. **Clone o repositório e acesse a pasta do projeto:**
+   ```bash
+   git clone [https://github.com/frantonissi/VulnerableLab.git](https://github.com/frantonissi/VulnerableLab.git)
+   cd VulnerableLab
+   ```
+
+2. **Crie e ative o ambiente virtual:**
+
+   No **Linux / macOS**:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+   No **Windows (PowerShell)**:
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+
+3. **Instale as dependências:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Configure as variáveis de ambiente:**
+
+   Copie o arquivo de exemplo `.env.example` para `.env` (ou crie um arquivo `.env` na raiz do projeto):
+   ```bash
+   cp .env.example .env
+   ```
+
+   Preencha as variáveis no `.env`:
+   ```env
+   FLASK_SECRET_KEY=sua_chave_secreta_aqui
+   FLAG_ADMIN=FLAG{exemplo_flag_admin}
+   ```
+
+5. **Inicialize o banco de dados SQLite:**
+   ```bash
+   python -c "import sqlite3; c = sqlite3.connect('database/vulnerablelab.db'); c.executescript(open('database/schema.sql', encoding='utf-8').read()); c.executescript(open('database/seed.sql', encoding='utf-8').read()); c.commit(); c.close()"
+   ```
+
+6. **Inicie o servidor Flask:**
+   ```bash
+   flask --app app run
+   ```
+
+   Acesse a aplicação no navegador em: `http://127.0.0.1:5000`
+
+### Executando os testes automatizados
+
+Para validar as rotas e a integridade das vulnerabilidades em um banco temporário isolado:
+
+```bash
+python -m pytest -v
+```
 
 ## Aviso de segurança
 
